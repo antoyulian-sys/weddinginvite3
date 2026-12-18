@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undangan Pernikahan Dinda &amp; Tegar</title>
+  <meta name="description" content="Sabtu, 27 Maret 2027 - The Wedding of Dinda &amp; Tegar">
+  <meta property="og:title" content="Undangan Pernikahan Dinda &amp; Tegar">
+  <meta property="og:description" content="Sabtu, 27 Maret 2027 - The Wedding of Dinda &amp; Tegar">
+  <meta property="og:image" content="./og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Undangan Pernikahan Dinda &amp; Tegar">
+  <meta name="twitter:description" content="Sabtu, 27 Maret 2027 - The Wedding of Dinda &amp; Tegar">
+  <meta name="twitter:image" content="./og-image.jpg">
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-[#1a1513] text-[#252525] antialiased overflow-x-hidden selection:bg-[#A08559] selection:text-white">
+  <canvas id="confettiCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;"></canvas>
+
+  <main class="min-h-screen bg-[#14100e] flex justify-center items-start text-[#252525] selection:bg-[#A08559] selection:text-white relative">
+    <!-- Cover / Opening Screen Overlay -->
+    <div id="coverOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 transition-all duration-700 ease-in-out touch-none overscroll-none translate-y-0 opacity-100">
+      <div class="w-full max-w-[480px] h-full flex flex-col items-center justify-between py-12 sm:py-16 px-6 relative overflow-hidden bg-cover bg-center select-none shadow-[0_0_60px_rgba(0,0,0,0.9)] touch-none overscroll-none" style="background-image:url('./assets/MOTION-35-CB-jawa-RE.jpg')">
+        <div class="flex flex-col items-center text-center sm:mt-6 z-10">
+          <div class="w-28 sm:w-32 mb-3 sm:mb-4">
+            <img src="./assets/AR-LOGOS.png" alt="AR Monogram" width="610" height="475" class="w-full h-auto object-contain drop-shadow" decoding="async" style="color:transparent">
+          </div>
+          <p class="font-cinzel text-[11px] sm:text-xs tracking-[0.25em] text-[#ecd9c6] uppercase font-medium mb-2">A LOVE LETTER FROM</p>
+          <h1 class="font-cinzel text-2xl sm:text-3xl md:text-4xl font-semibold text-[#FAF4ED] tracking-[0.14em] mb-2 leading-tight">Dinda &amp; Tegar</h1>
+          <p class="font-cinzel text-[11px] sm:text-xs tracking-wider text-[#ecd9c6]/90 font-medium"></p>
+        </div>
+
+        <div class="flex-1"></div>
+
+        <div class="flex flex-col items-center text-center mb-6 sm:mb-8 z-10 w-full">
+          <p class="font-garamond italic text-sm sm:text-base text-[#ecd9c6]/80 mb-1">Kepada Yth:</p>
+          <h2 id="coverGuestName" class="font-garamond text-2xl sm:text-3xl text-[#FAF4ED] font-normal tracking-wide mb-6 sm:mb-7">nama tamu</h2>
+          <button id="openInvitationBtn" type="button" class="px-8 sm:px-10 py-3 sm:py-3.5 rounded-full border border-[#A08559]/70 hover:border-[#d4af37] bg-black/35 hover:bg-black/55 text-[#FAF4ED] font-cinzel text-xs sm:text-sm tracking-[0.22em] uppercase font-medium shadow-lg transition-all duration-300 active:scale-95 cursor-pointer">BUKA UNDANGAN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Background Audio & Floating Music Toggle -->
+    <audio id="bgMusic" src="./assets/ADIF-MARHAENDRA-FEAT-LINDA-ADISTA-SMARAGITA-awal-mp3cut.net_.mp3" loop preload="auto"></audio>
+    <button id="musicToggleBtn" type="button" aria-label="Pause background music" hidden class="fixed bottom-5 left-5 z-50 w-9 h-9 rounded-full bg-[#470000]/90 backdrop-blur-sm text-white flex items-center justify-center shadow-md border border-[#A08559] transition-transform duration-300 hover:scale-110 active:scale-95 focus:outline-none">
+      <div id="musicIconWrap" class="animate-spin-slow flex items-center justify-center">
+        <svg id="musicDiscIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-disc w-4 h-4 text-[#A08559]" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+        </svg>
+        <svg id="musicNoteIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music w-3.5 h-3.5 text-stone-300" aria-hidden="true" hidden>
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+    </button>
+
+    <!-- Fixed 480px Backdrop Column -->
+    <div class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] pointer-events-none z-0 bg-cover bg-center bg-no-repeat" style="background-image:url('./assets/MOTION-35-JAWA-UTAMA-RE.jpg')"></div>
+
+    <!-- Main 480px Content Column -->
+    <div class="w-full max-w-[480px] min-h-screen relative shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-x-hidden flex flex-col z-10">
+      <div class="relative flex flex-col">
+
+        <!-- Child 0: Hero Section -->
+        <section class="relative w-full h-screen min-h-[640px] max-h-[920px] flex flex-col items-center justify-between overflow-hidden text-center select-none">
+          <div class="absolute inset-0 w-full h-full z-0 overflow-hidden">
+            <video id="heroVideo" muted playsinline preload="auto" poster="./assets/MOTION-35-JAWA-UTAMA-RE.jpg" class="w-full h-full object-cover">
+              <source src="./assets/Motion-35-Jawa-brake-compress.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 pointer-events-none"></div>
+          </div>
+
+          <div id="heroBirdsLayer" class="birds-hero-layer opacity-0 pointer-events-none" aria-hidden="true">
+            <img src="./assets/birds-flying.gif" alt="" width="480" height="384" decoding="async" class="birds-gif">
+          </div>
+
+          <div class="z-10 px-4 my-auto -translate-y-25 flex flex-col items-center">
+            <div id="heroTitleWrap" class="flex flex-col items-center opacity-0 scale-50 pointer-events-none">
+              <p class="font-cinzel font-medium text-sm md:text-base tracking-[0.3em] uppercase text-black drop-shadow mb-4">PERNIKAHAN</p>
+              <h1 class="font-playfair text-6xl md:text-6xl text-[#661a1a] tracking-wide">Dinda</h1>
+              <span class="font-tangerine text-6xl md:text-7xl text-[#661a1a] drop-shadow">&amp;</span>
+              <h1 class="font-playfair text-6xl md:text-6xl text-[#661a1a] tracking-wide">Tegar</h1>
+              <p class="font-cinzel font-medium text-sm md:text-base tracking-[0.2em] text-black mt-4 drop-shadow font-light">27 . 03 . 2027</p>
+            </div>
+          </div>
+
+          <div class="z-10 pb-8 flex flex-col items-center -translate-y-24 md:-translate-y-30">
+            <div id="heroScrollWrap" class="w-9 h-9 md:w-12 md:h-12 relative opacity-0 scale-50 pointer-events-none">
+              <div class="w-full h-full bg-black [mask-image:url('/assets/Animation-cream.gif')] [mask-size:contain] mask-no-repeat"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 1: Envelope Photo Opening -->
+        <section class="relative w-full pt-15 pb-24 px-8 flex flex-col items-center overflow-visible bg-[#ddd5cf]">
+          <div class="relative w-full max-w-[420px] flex flex-col items-center justify-center">
+            <div class="absolute top-8 -right-0 pointer-events-none z-10 w-[calc(100%+24px)]">
+              <img src="./assets/amplom-motion-35.png" alt="Amplop Belakang" width="617" height="536" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+            </div>
+            <div data-reveal="fade-up" style="transition-duration:900ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 relative z-20 w-[67%] max-w-[220px] mb-8">
+              <div class="relative w-full aspect-[2/3] overflow-hidden">
+                <img src="./assets/heritage-ceremony.jpg" alt="Foto Pembuka Mempelai" decoding="async" class="object-cover object-top rounded-[20px] border-[8px] border-[#BAB0A8] shadow-[0_6px_25px_rgba(0,0,0,0.4)]" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+              </div>
+            </div>
+            <div class="absolute -bottom-26 -left-2 -right-2 pointer-events-none z-30 w-[calc(100%+16px)]">
+              <img src="./assets/amplop-motion-35.png" alt="Amplop Depan" width="810" height="671" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 2: Quote (QS Ar-Rum : 21) -->
+        <section class="relative w-full pt-6 pb-10 px-6 flex flex-col items-center text-center bg-[#ddd5cf]">
+          <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+            <p class="font-pinyon text-3xl sm:text-3xl text-[#661A1A] mb-3 relative z-10">A Journey of love begins</p>
+          </div>
+          <div data-reveal="fade-up" style="transition-duration:900ms;transition-delay:150ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+            <div class="max-w-[380px] mx-auto text-center relative z-10 px-2">
+              <blockquote class="font-garamond text-[#661A1A] text-sm sm:text-sm leading-normal mb-3 font-medium">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</blockquote>
+              <cite class="font-garamond text-sm sm:text-sm font-semibold text-[#661A1A] block not-italic">(QS Ar-Rum : 21)</cite>
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 3: Bride & Groom -->
+        <section class="relative w-full py-12 px-3 sm:px-4 flex flex-col items-center bg-[#ddd5cf]/15">
+          <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#ddd5cf] to-transparent pointer-events-none"></div>
+          <div class="absolute top-0">
+            <img src="./assets/MOTIF-MOTION-35-1024x253.png" alt="Motif Pemisah" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+          </div>
+
+          <div class="relative w-full max-w-[420px] top-22 flex flex-col items-center drop-shadow-xl">
+            <div class="relative w-full pt-12 pb-6 px-4 flex flex-col items-center justify-center bg-no-repeat bg-top" style="background-image:url('./assets/BG-NAMA-ATAS-orig.png');background-size:100% auto">
+              <div class="w-16 h-16 relative mt-1 animate-[spin_15s_linear_infinite]">
+                <img src="./assets/bunga-35-fa.png" alt="Wax Seal" decoding="async" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+              </div>
+            </div>
+
+            <div class="relative w-full px-6 py-2 flex flex-col items-center text-center" style="background-image:url('./assets/BG-NAMA-TENGAH-orig.png');background-size:100% 100%;background-repeat:repeat-y">
+              <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+                <h2 class="font-pinyon text-4xl sm:text-5xl text-[#661A1A] my-2 leading-tight">Bride &amp; Groom</h2>
+                <p class="font-garamond font-semibold text-[#252525] text-m sm:text-base mb-1">Assalamualaikum Wr. Wb.</p>
+                <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[340px] mb-8 font-medium mx-auto">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:</p>
+              </div>
+
+              <!-- Bride: Dinda -->
+              <div class="relative w-full flex flex-col items-center mb-10">
+                <div data-reveal="zoom-in" style="transition-duration:850ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0 w-full flex flex-col items-center z-10">
+                  <div class="relative w-[260px] sm:w-[220px] aspect-[477/651] rounded-t-full rounded-b-full overflow-hidden border-[2.5px] border-[#661A1A] shadow-md z-10 bg-white">
+                    <img src="./assets/bride-1.jpg" alt="Mempelai Wanita - Dinda Nur Aisyah" decoding="async" class="object-cover object-top" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                  </div>
+                </div>
+                <div class="absolute top-5 -right-4 w-28 pointer-events-none animate-goyang-1 z-1">
+                  <img src="./assets/BUNGA-MOTION-35-B.png" alt="Bunga Kanan" loading="lazy" width="349" height="463" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+                </div>
+                <div class="absolute bottom-40 left-3 w-24 pointer-events-none animate-goyang-2 z-20">
+                  <img src="./assets/BUNGA-MOTION-35.png" alt="Bunga Kiri" loading="lazy" width="346" height="575" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+                </div>
+                <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+                  <h3 class="font-pinyon text-6xl sm:text-4xl text-[#661A1A] font-medium mt-10 mb-5">Dinda</h3>
+                  <p class="font-garamond text-xl font-semibold text-[#7E602F] mb-2">Dinda Nur Aisyah, S.Pd.</p>
+                  <p class="font-garamond text-gray-600 text-m uppercase tracking-wider mb-0.5">Putri ke 2 dari</p>
+                  <p class="font-garamond text-gray-800 text-lg sm:text-base font-medium">Bapak Hasan Hadi &amp; Ibu Dewi Atikah</p>
+                </div>
+              </div>
+
+              <!-- Separator -->
+              <div data-reveal="fade-in" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform opacity-0 ">
+                <div class="w-16 my-2 opacity-90 mx-auto">
+                  <img src="./assets/dan-aurora.png" alt="Dan Aurora" loading="lazy" width="535" height="459" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+                </div>
+              </div>
+
+              <!-- Groom: Tegar -->
+              <div class="relative w-full flex flex-col items-center mt-6 mb-6">
+                <div data-reveal="zoom-in" style="transition-duration:850ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0 w-full flex flex-col items-center z-10">
+                  <div class="relative w-[260px] sm:w-[220px] aspect-[477/651] rounded-t-full rounded-b-full overflow-hidden border-[2.5px] border-[#661A1A] shadow-md z-10 bg-white">
+                    <img src="./assets/groom-1.jpg" alt="Mempelai Pria - Mohammad Tegar Revransha" decoding="async" class="object-cover object-top" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                  </div>
+                </div>
+                <div class="absolute top-5 -right-4 w-28 pointer-events-none animate-goyang-1 z-1">
+                  <img src="./assets/BUNGA-MOTION-35-B.png" alt="Bunga Kanan" loading="lazy" width="349" height="463" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+                </div>
+                <div class="absolute bottom-45 left-3 w-24 pointer-events-none animate-goyang-2 z-20">
+                  <img src="./assets/BUNGA-MOTION-35.png" alt="Bunga Kiri" loading="lazy" width="346" height="575" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+                </div>
+                <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+                  <h3 class="font-pinyon text-6xl sm:text-4xl text-[#661A1A] font-medium mt-10 mb-5">Tegar</h3>
+                  <p class="font-garamond text-xl font-semibold text-[#7E602F] mb-2">Mohammad Tegar Revransha, S.Pd.</p>
+                  <p class="font-garamond text-gray-600 text-m uppercase tracking-wider mb-0.5">Putra ke 2 dari</p>
+                  <p class="font-garamond text-gray-800 text-lg sm:text-base font-medium">Bapak Orang tua Tegar 1 &amp; Ibu Orang tua Tegar 2</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative w-full bg-no-repeat bg-bottom" style="background-image:url('./assets/BG-NAMA-BAWAH-orig.png');background-size:100% auto;min-height:144px"></div>
+          </div>
+
+          <div class="w-full h-20 mt-18">
+            <div class="absolute bottom-0 left-0 right-0">
+              <img src="./assets/MOTIF-MOTION-35-1024x253.png" alt="Motif Pemisah" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#ddd5cfde] to-transparent pointer-events-none"></div>
+        </section>
+
+        <!-- Child 4: Countdown ("MENUJU Hari Bahagia") -->
+        <section class="relative w-full pt-12 pb-6 px-4 flex flex-col items-center text-center bg-[#ddd5cfde]">
+          <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+            <h3 class="font-cinzel text-2xl sm:text-3xl font-medium tracking-[0.25em] text-[#500300] uppercase mb-0">MENUJU</h3>
+            <h2 class="font-pinyon text-4xl sm:text-5xl text-[#500300] mb-8 font-normal leading-tight">Hari Bahagia</h2>
+          </div>
+
+          <div data-reveal="zoom-in" style="transition-duration:900ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0 w-full max-w-[360px] sm:max-w-[400px]">
+            <div class="relative w-full flex items-center justify-center my-2">
+              <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none opacity-90 z-0">
+                <img src="./assets/MOTIF-MOTION-35.png" alt="Motif Background" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+              </div>
+
+              <div class="relative z-10 flex items-center justify-center gap-7 sm:gap-3 w-full">
+                <div class="relative w-14 sm:w-16 h-20 sm:h-24 flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 64 96" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md" preserveAspectRatio="none">
+                    <path d="M 0,14 C 6,14 10,8 12,0 Q 32,-3 52,0 C 54,8 58,14 64,14 L 64,82 C 58,82 54,88 52,96 Q 32,99 12,96 C 10,88 6,82 0,82 Z" fill="#520705" stroke="#8f6f38" stroke-width="1.2"></path>
+                  </svg>
+                  <span id="cdDays" class="relative z-10 font-cinzel text-2xl sm:text-3xl font-bold text-white leading-none">0</span>
+                  <span class="relative z-10 font-garamond italic text-[11px] sm:text-xs text-stone-200 mt-1">Hari</span>
+                </div>
+
+                <div class="relative w-14 sm:w-16 h-20 sm:h-24 flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 64 96" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md" preserveAspectRatio="none">
+                    <path d="M 0,14 C 6,14 10,8 12,0 Q 32,-3 52,0 C 54,8 58,14 64,14 L 64,82 C 58,82 54,88 52,96 Q 32,99 12,96 C 10,88 6,82 0,82 Z" fill="#520705" stroke="#8f6f38" stroke-width="1.2"></path>
+                  </svg>
+                  <span id="cdHours" class="relative z-10 font-cinzel text-2xl sm:text-3xl font-bold text-white leading-none">0</span>
+                  <span class="relative z-10 font-garamond italic text-[11px] sm:text-xs text-stone-200 mt-1">Jam</span>
+                </div>
+
+                <div class="relative w-14 sm:w-16 h-20 sm:h-24 flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 64 96" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md" preserveAspectRatio="none">
+                    <path d="M 0,14 C 6,14 10,8 12,0 Q 32,-3 52,0 C 54,8 58,14 64,14 L 64,82 C 58,82 54,88 52,96 Q 32,99 12,96 C 10,88 6,82 0,82 Z" fill="#520705" stroke="#8f6f38" stroke-width="1.2"></path>
+                  </svg>
+                  <span id="cdMinutes" class="relative z-10 font-cinzel text-2xl sm:text-3xl font-bold text-white leading-none">0</span>
+                  <span class="relative z-10 font-garamond italic text-[11px] sm:text-xs text-stone-200 mt-1">Menit</span>
+                </div>
+
+                <div class="relative w-14 sm:w-16 h-20 sm:h-24 flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 64 96" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md" preserveAspectRatio="none">
+                    <path d="M 0,14 C 6,14 10,8 12,0 Q 32,-3 52,0 C 54,8 58,14 64,14 L 64,82 C 58,82 54,88 52,96 Q 32,99 12,96 C 10,88 6,82 0,82 Z" fill="#520705" stroke="#8f6f38" stroke-width="1.2"></path>
+                  </svg>
+                  <span id="cdSeconds" class="relative z-10 font-cinzel text-2xl sm:text-3xl font-bold text-white leading-none">0</span>
+                  <span class="relative z-10 font-garamond italic text-[11px] sm:text-xs text-stone-200 mt-1">Detik</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div data-reveal="fade-up" style="transition-duration:800ms;transition-delay:150ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+            <a href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Wedding%20Of%20Dinda%20%26%20Tegar&amp;details=The%20Wedding%20Of%20Dinda%20%26%20Tegar%20(%23ICAACA)&amp;dates=20270327T080000/20270327T140000&amp;location=Gedung%20P3GI%20(Pusat%20Penelitian%20Perkebunan%20Gula%20Indonesia)%2C%20Jl.%20Pahlawan%20No.25%2C%20Pekuncen%2C%20Kec.%20Panggungrejo%2C%20Kota%20Pasuruan%2C%20Jawa%20Timur%2067126" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#8a7042] hover:bg-[#9a7e4b] text-white shadow-md transition-all active:scale-95 cursor-pointer z-10">
+              <svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="8 12 12 16 16 12"></polyline>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+              </svg>
+              <span class="font-cinzel text-xs tracking-[0.18em] font-medium uppercase text-white">SAVE THE DATE</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Child 5: Wedding Day -->
+        <section class="relative w-full pt-2 pb-16 px-4 flex flex-col items-center text-center bg-[#ddd5cfde]">
+          <div class="absolute top-0 -left-1 w-36 sm:w-44 pointer-events-none z-10 scale-x-[-1]">
+            <img src="./assets/janur-35.png" alt="Janur Kiri" loading="lazy" width="439" height="892" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+          </div>
+          <div class="absolute top-0 -right-1 w-36 sm:w-44 pointer-events-none z-10">
+            <img src="./assets/janur-35.png" alt="Janur Kanan" loading="lazy" width="439" height="892" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+          </div>
+
+          <div class="h-30"></div>
+
+          <div class="relative z-20 flex flex-col items-center mt-32 sm:mt-40">
+            <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+              <h2 class="font-pinyon text-5xl sm:text-6xl text-[#4a0e0d] font-normal leading-tight">Wedding Day</h2>
+              <p class="font-garamond text-sm sm:text-base text-[#333] font-medium mt-2 mb-6">Acara akan dilaksanakan pada:</p>
+            </div>
+
+            <div data-reveal="zoom-in" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0 ">
+              <p class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.18em] text-[#2c2c2c] uppercase">SABTU</p>
+              <div class="flex items-center justify-center gap-3 sm:gap-4 my-1">
+                <div class="w-18 sm:w-20 pointer-events-none animate-[spin_15s_linear_infinite]">
+                  <img src="./assets/bunga-35-fa.png" alt="Mawar Kiri" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+                </div>
+                <span class="font-caslon mx-4 text-7xl sm:text-8xl font-normal text-[#a88244] leading-none select-none">27</span>
+                <div class="w-18 sm:w-20 pointer-events-none scale-x-[-1] animate-[spin_15s_linear_infinite]">
+                  <img src="./assets/bunga-35-fa.png" alt="Mawar Kanan" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain" style="color:transparent">
+                </div>
+              </div>
+              <p class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.18em] text-[#2c2c2c] uppercase mt-1">MARET</p>
+              <p class="font-caslon text-2xl sm:text-3xl text-[#2c2c2c] mt-1 mb-8 sm:mb-10">2027</p>
+            </div>
+
+            <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:150ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+              <div class="flex flex-col items-center">
+                <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-[#222] tracking-[0.18em]">AKAD NIKAH</h3>
+                <p class="font-garamond text-sm sm:text-base font-semibold text-[#333] mt-1">Pukul 08.00 WIB</p>
+              </div>
+              <div class="w-[1.5px] h-9 sm:h-11 bg-[#222] my-4 mx-auto"></div>
+              <div class="flex flex-col items-center">
+                <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-[#222] tracking-[0.18em] leading-tight">RESEPSI<br>PERNIKAHAN</h3>
+                <p class="font-garamond text-sm sm:text-base font-semibold text-[#333] mt-1">Pukul 10.00 WIB</p>
+              </div>
+            </div>
+
+            <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:200ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+              <div class="flex flex-col items-center mt-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-6 h-6 text-[#222] mb-3" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <p class="font-garamond italic text-sm text-[#555] mb-1">Bertempat di:</p>
+                <h4 class="font-garamond text-lg sm:text-xl font-bold text-[#1a1a1a] mb-1.5 max-w-[340px]">Gedung P3GI <br> (Pusat Penelitian Perkebunan Gula Indonesia) Kota Pasuruan</h4>
+                <p class="font-garamond text-s sm:text-sm text-[#444] leading-relaxed max-w-[320px] mb-6">Jl. Pahlawan No.25, Pekuncen,<br>Kec. Panggungrejo, Kota Pasuruan, Jawa Timur 67126</p>
+                <a href="https://maps.app.goo.gl/HrjCYC29RQuYnAfy7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#8a7042] hover:bg-[#9a7e4b] text-white shadow-md transition-all active:scale-95 cursor-pointer">
+                  <svg class="w-4 h-4 text-white fill-current shrink-0 -rotate-12" viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                  </svg>
+                  <span class="font-cinzel text-xs tracking-[0.2em] font-medium uppercase text-white">GOOGLE MAPS</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 6: Ornate Couple Frame Transition -->
+        <div class="relative w-full pt-8 pb-0 flex flex-col items-center z-20 pointer-events-none">
+          <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#ddd5cfde] to-transparent pointer-events-none"></div>
+          <div class="absolute top-0">
+            <img src="./assets/MOTIF-MOTION-35-1024x253.png" alt="Motif Pemisah" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+          </div>
+
+          <div data-reveal="zoom-in" style="transition-duration:900ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0 w-full max-w-[368px] sm:max-w-[372px] mt-22">
+            <div class="relative w-full aspect-[951/826] flex items-center justify-center">
+              <div class="absolute inset-0 m-auto w-[61.5%] h-[96.5%] overflow-hidden" style="-webkit-mask-image:url('./assets/MASKIN-35.png');-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;mask-image:url('./assets/MASKIN-35.png');mask-size:contain;mask-position:center;mask-repeat:no-repeat">
+                <img src="./assets/hero-1.jpg" alt="Foto Mempelai Berdua" decoding="async" class="object-cover object-[center_20%]" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+              </div>
+              <div class="absolute inset-0 pointer-events-none">
+                <img src="./assets/frame-35.png" alt="Frame Ornamen" decoding="async" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+              </div>
+              <div class="absolute bottom-[2%] left-[16%] sm:left-[17%] w-14 sm:w-16 z-30 pointer-events-none animate-goyang-2">
+                <img src="./assets/bunga-35-fa.png" alt="Bunga Mawar Kiri" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain drop-shadow-md" style="color:transparent">
+              </div>
+              <div class="absolute bottom-[2%] right-[16%] sm:right-[17%] w-14 sm:w-16 z-30 pointer-events-none -scale-x-100 animate-goyang-2">
+                <img src="./assets/bunga-35-fa.png" alt="Bunga Mawar Kanan" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain drop-shadow-md" style="color:transparent">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Child 7: Love Story ("Kisah Kami") -->
+        <section class="relative w-full -mt-36 sm:-mt-44 z-10 px-3 sm:px-4 pb-14 flex flex-col items-center">
+          <div class="relative w-full max-w-[420px] rounded-[28px] bg-[#ddd5cfde] pt-40 sm:pt-48 pb-10 px-6 sm:px-8 text-center shadow-2xl border border-white/50 flex flex-col items-center">
+            <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+              <h2 class="font-pinyon text-4xl sm:text-5xl text-[#661A1A] mb-6 leading-tight mt-10">Kisah Kami</h2>
+            </div>
+
+            <div class="w-full flex flex-col items-center space-y-6">
+              <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full">
+                <div class="w-full flex flex-col items-center">
+                  <h3 class="font-playfair text-lg sm:text-xl font-medium tracking-wider text-[#661A1A] uppercase mb-2">AWAL BERTEMU</h3>
+                  <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[360px] font-medium">Di tahun yang sederhana itu, kami di pertemukan tanpa rencana. Bukan pertemuan yang penuh drama, tapi cukup untuk menumbuhkan rasa yang perlahan menjadi cinta dan doa.</p>
+                </div>
+              </div>
+
+              <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full">
+                <div class="w-full flex flex-col items-center">
+                  <h3 class="font-playfair text-lg sm:text-xl font-medium tracking-wider text-[#661A1A] uppercase mb-2">MENJALIN HUBUNGAN</h3>
+                  <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[360px] font-medium">Hingga akhir nya kami memutuskan untuk saling membuka hati dan hubungan, sejak saat itu, semua terasa lebih berarti dan belajar untuk saling memahami.</p>
+                </div>
+              </div>
+
+              <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:200ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full">
+                <div class="w-full flex flex-col items-center">
+                  <h3 class="font-playfair text-lg sm:text-xl font-medium tracking-wider text-[#661A1A] uppercase mb-2">LAMARAN</h3>
+                  <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[360px] font-medium">Atas kehendaknya, kami melangkah ke tahap yang lebih serius untuk lamaran. Dari sini menjadi awal bagi kami untuk mewujudkan harapan dan mimpi.</p>
+                </div>
+              </div>
+
+              <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:300ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full">
+                <div class="w-full flex flex-col items-center">
+                  <h3 class="font-playfair text-lg sm:text-xl font-medium tracking-wider text-[#661A1A] uppercase mb-2">MENIKAH</h3>
+                  <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[360px] font-medium">Dengan rasa syukur, kami ingin merayakan cinta kami di hari yang istimewa. Cinta yang sakral, cinta yang bermuara pada cinta nya. Sabtu, 27 Maret 2027 di hadapan Allah dan keluarga besar dengan mengucapkan ijab qobul secara sakral. Kami siap melangkah ke fase kehidupan baru, saling mencintai, dan hidup bahagia bersama.</p>
+                  <p class="font-garamond font-bold text-sm sm:text-base tracking-widest text-[#661A1A] uppercase mt-4">#ICAACA</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute -bottom-6 -left-5 w-20 sm:w-14 pointer-events-none animate-goyang-1">
+              <img src="./assets/bunga-35-fa.png" alt="Bunga Kiri Bawah" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain drop-shadow" style="color:transparent">
+            </div>
+            <div class="absolute -bottom-6 -right-5 w-20 sm:w-14 pointer-events-none animate-goyang-1 -scale-x-100">
+              <img src="./assets/bunga-35-fa.png" alt="Bunga Kanan Bawah" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain drop-shadow" style="color:transparent">
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 8: Gallery ("Momen Kebersamaan kami") -->
+        <section class="relative w-full py-12 px-4 flex flex-col items-center text-center">
+          <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+            <p class="font-garamond italic text-[#ffffff] text-4xl tracking-wider mb-1">Momen</p>
+            <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-[#ffffff] tracking-wider mb-8">Kebersamaan kami</h2>
+          </div>
+
+          <div data-reveal="fade-up" style="transition-duration:900ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full max-w-[440px] mb-8">
+            <div class="w-full aspect-video rounded-2xl overflow-hidden shadow-xl border-2 border-[#A08559]/30 bg-black">
+              <img src="./assets/hero-3.jpg" alt="Video Teaser Prewedding" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div data-reveal="zoom-in" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0">
+            <div class="gallery-marquee-viewport mx-auto">
+              <div class="gallery-marquee-track">
+                <div class="gallery-marquee-set">
+                  <div class="gallery-marquee-item">
+                    <div data-gallery-index="0" class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer shadow border border-[#A08559]/20 transition-transform duration-300 hover:scale-[1.02]">
+                      <img src="./assets/heritage-groom.jpg" alt="Galeri Pernikahan 1" decoding="async" class="object-cover transition-transform duration-500 group-hover:scale-105" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                      <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                  <div class="gallery-marquee-item">
+                    <div data-gallery-index="1" class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer shadow border border-[#A08559]/20 transition-transform duration-300 hover:scale-[1.02]">
+                      <img src="./assets/bride-2.jpg" alt="Galeri Pernikahan 2" decoding="async" class="object-cover transition-transform duration-500 group-hover:scale-105" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                      <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                  <div class="gallery-marquee-item">
+                    <div data-gallery-index="2" class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer shadow border border-[#A08559]/20 transition-transform duration-300 hover:scale-[1.02]">
+                      <img src="./assets/bride-1.jpg" alt="Galeri Pernikahan 3" decoding="async" class="object-cover transition-transform duration-500 group-hover:scale-105" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                      <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gallery-marquee-set" aria-hidden="true">
+                  <div class="gallery-marquee-item">
+                    <div data-gallery-index="0" class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer shadow border border-[#A08559]/20 transition-transform duration-300 hover:scale-[1.02]">
+                      <img src="./assets/hero-2.jpg" alt="Galeri Pernikahan 1" decoding="async" class="object-cover transition-transform duration-500 group-hover:scale-105" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                      <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                  <div class="gallery-marquee-item">
+                    <div data-gallery-index="1" class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer shadow border border-[#A08559]/20 transition-transform duration-300 hover:scale-[1.02]">
+                      <img src="./assets/garden-white-arch.jpg" alt="Galeri Pernikahan 2" decoding="async" class="object-cover transition-transform duration-500 group-hover:scale-105" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                      <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                  <div class="gallery-marquee-item">
+                    <div data-gallery-index="2" class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer shadow border border-[#A08559]/20 transition-transform duration-300 hover:scale-[1.02]">
+                      <img src="./assets/cover-couple.jpg" alt="Galeri Pernikahan 3" decoding="async" class="object-cover transition-transform duration-500 group-hover:scale-105" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                      <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-56 mt-10 opacity-75">
+            <img src="./assets/MOTIF-MOTION-35-1024x253.png" alt="Motif Pemisah" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+          </div>
+        </section>
+
+        <!-- Child 9: Wedding Gift -->
+        <section class="relative w-full pt-8 pb-4 px-3 sm:px-4 flex flex-col items-center">
+          <div class="relative w-full max-w-[420px] rounded-[30px] bg-[#ddd5cf] pt-8 pb-8 px-6 sm:px-8 text-center shadow-2xl border border-white/50 flex flex-col items-center">
+            <div class="absolute -top-5 -left-5 w-20 sm:w-24 pointer-events-none z-20 animate-goyang-1">
+              <img src="./assets/bunga-35-fa.png" alt="Bunga Mawar" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain drop-shadow" style="color:transparent">
+            </div>
+
+            <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+              <h2 class="font-playfair text-2xl sm:text-3xl font-medium tracking-wider text-[#661A1A] uppercase mb-3">WEDDING GIFT</h2>
+              <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[340px] mb-6 font-medium mx-auto">Kehadiran serta doa restu Anda merupakan kado terindah bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, gunakan menu berikut ini:</p>
+            </div>
+
+            <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full max-w-[340px]">
+              <div class="w-full flex flex-col items-center space-y-3">
+                <!-- Transfer Accordion -->
+                <div class="w-full flex flex-col items-center">
+                  <button type="button" data-accordion="transferPanel" aria-expanded="false" class="w-full py-3 sm:py-3.5 px-6 rounded-full font-garamond font-semibold text-white text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-md active:scale-[0.98] transition-all cursor-pointer" style="background:linear-gradient(281deg, #9B7943 0%, #A08559 100%)">
+                    <svg class="acc-icon-closed w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 7v14"></path>
+                      <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+                      <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path>
+                      <rect x="3" y="7" width="18" height="4" rx="1"></rect>
+                    </svg>
+                    <svg class="acc-icon-open w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M5 12h14"></path>
+                    </svg>
+                    <span>Transfer</span>
+                  </button>
+
+                  <div id="transferPanel" class="w-full overflow-hidden transition-all duration-400 ease-in-out space-y-3 max-h-0 opacity-0 mt-0 pointer-events-none">
+                    <!-- Bank BSI -->
+                    <div class="w-full rounded-[20px] p-6 text-left relative shadow-md border border-black/5 bg-cover bg-center" style="background-image:url('./assets/ATC-CARD-1.jpg')">
+                      <div class="absolute top-4 right-5 w-24 h-8 flex items-center justify-end">
+                        <img src="./assets/bsi-logo.svg" alt="Bank BSI" loading="lazy" width="100" height="35" decoding="async" class="h-6 sm:h-7 w-auto object-contain" style="color:transparent">
+                      </div>
+                      <div class="space-y-1 font-garamond text-sm sm:text-sm text-[#252525] pt-1">
+                        <p class="font-semibold text-gray-800 text-sm sm:text-base">Bank BSI</p>
+                        <p>No. Rekening : <span class="font-bold text-gray-950 tracking-wider">7165753679</span></p>
+                        <p>Atas Nama : <span class="font-semibold text-gray-900">Dinda Nur Aisyah</span></p>
+                      </div>
+                      <button type="button" data-copy="7165753679" class="mt-4 px-4 py-1.5 rounded-lg bg-[#410B09] hover:bg-[#5a100d] text-white text-xs font-cinzel font-semibold flex items-center gap-1.5 shadow active:scale-95 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy w-3.5 h-3.5" aria-hidden="true">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                        <span class="copy-label">COPY</span>
+                      </button>
+                    </div>
+
+                    <!-- Bank BRI -->
+                    <div class="w-full rounded-[20px] p-6 text-left relative shadow-md border border-black/5 bg-cover bg-center" style="background-image:url('./assets/ATC-CARD-1.jpg')">
+                      <div class="absolute top-4 right-5 w-24 h-8 flex items-center justify-end">
+                        <img src="./assets/bri.png" alt="Bank BRI" loading="lazy" width="100" height="35" decoding="async" class="h-6 sm:h-7 w-auto object-contain" style="color:transparent">
+                      </div>
+                      <div class="space-y-1 font-garamond text-sm sm:text-sm text-[#252525] pt-1">
+                        <p class="font-semibold text-gray-800 text-sm sm:text-base">Bank BRI</p>
+                        <p>No. Rekening : <span class="font-bold text-gray-950 tracking-wider">6372 0100 3248 501</span></p>
+                        <p>Atas Nama : <span class="font-semibold text-gray-900">Mohammad Tegar Revransha</span></p>
+                      </div>
+                      <button type="button" data-copy="637201003248501" class="mt-4 px-4 py-1.5 rounded-lg bg-[#410B09] hover:bg-[#5a100d] text-white text-xs font-cinzel font-semibold flex items-center gap-1.5 shadow active:scale-95 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy w-3.5 h-3.5" aria-hidden="true">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                        <span class="copy-label">COPY</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kirim Hadiah Accordion -->
+                <div class="w-full flex flex-col items-center">
+                  <button type="button" data-accordion="giftPanel" aria-expanded="false" class="w-full py-3 sm:py-3.5 px-6 rounded-full font-garamond font-semibold text-white text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-md active:scale-[0.98] transition-all cursor-pointer" style="background:linear-gradient(281deg, #9B7943 0%, #A08559 100%)">
+                    <svg class="acc-icon-closed w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 7v14"></path>
+                      <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+                      <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path>
+                      <rect x="3" y="7" width="18" height="4" rx="1"></rect>
+                    </svg>
+                    <svg class="acc-icon-open w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                      <path d="M5 12h14"></path>
+                    </svg>
+                    <span>Kirim Hadiah</span>
+                  </button>
+
+                  <div id="giftPanel" class="w-full overflow-hidden transition-all duration-400 ease-in-out max-h-0 opacity-0 mt-0 pointer-events-none">
+                    <div class="w-full rounded-[20px] p-6 text-left relative shadow-md border border-black/5 bg-cover bg-center" style="background-image:url('./assets/ATC-CARD-1.jpg')">
+                      <div class="space-y-1.5 font-garamond text-xs sm:text-sm text-[#252525]">
+                        <p class="font-semibold text-gray-800 text-sm sm:text-base">Alamat Pengiriman Kado:</p>
+                        <p class="leading-relaxed text-gray-800">Perum GRAHA CANDI AH-35 RT 7 RW 8 BAKALAN, BUGUL KIDUL, KOTA PASURUAN, JAWA TIMUR, ID, 67128</p>
+                        <p>Penerima : <span class="font-semibold text-gray-900">Dinda Nur Aisyah</span></p>
+                      </div>
+                      <button type="button" data-copy="Perum GRAHA CANDI AH-35 RT 7 RW 8 BAKALAN, BUGUL KIDUL, (Penerima: Dinda Nur Aisyah)" class="mt-4 px-4 py-1.5 rounded-lg bg-[#410B09] hover:bg-[#5a100d] text-white text-xs font-cinzel font-semibold flex items-center gap-1.5 shadow active:scale-95 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy w-3.5 h-3.5" aria-hidden="true">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                        </svg>
+                        <span class="copy-label">COPY</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="font-garamond italic text-xs sm:text-sm text-[#252525] font-medium text-center mt-6 max-w-[320px]">Harap cek kembali nomor rekening/alamat tujuan dan nama penerima hadiah.</p>
+          </div>
+        </section>
+
+        <!-- Child 10: Spacer / Motif Divider -->
+        <section class="relative w-full py-6 px-3 sm:px-4 flex flex-col items-center">
+          <div class="w-full h-20 mt-18">
+            <div class="absolute bottom-0 left-0 right-0">
+              <img src="./assets/MOTIF-MOTION-35-1024x253.png" alt="Motif Pemisah" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#ddd5cfde] to-transparent pointer-events-none"></div>
+          </div>
+        </section>
+
+        <!-- Child 11: RSVP & Wishes ("DOA & UCAPAN") -->
+        <section class="relative w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center bg-[#ddd5cfde]">
+          <div class="w-full max-w-[420px] flex flex-col items-center">
+            <div class="w-16 h-16 relative mb-4 animate-[spin_15s_linear_infinite]">
+              <img src="./assets/waxseal.png" alt="Wax Seal" decoding="async" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+            </div>
+
+            <div data-reveal="fade-down" style="transition-duration:800ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform -translate-y-7 opacity-0 ">
+              <h2 class="font-playfair text-2xl sm:text-3xl font-medium tracking-wider text-[#661A1A] uppercase mb-2">DOA &amp; UCAPAN</h2>
+              <p class="font-garamond text-[#252525] text-sm sm:text-sm font-medium mb-3">Sampaikan doa dan ucapan terbaik Anda</p>
+              <p id="wishesCount" class="font-playfair text-sm sm:text-base tracking-widest text-[#252525] font-semibold mb-4">3 UCAPAN</p>
+            </div>
+
+            <div class="w-full max-w-[360px] sm:max-w-[380px] h-[1px] bg-[#661A1A]/20 mb-6"></div>
+
+            <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full max-w-[360px] sm:max-w-[380px]">
+              <form id="rsvpForm" class="w-full flex flex-col gap-3.5 mb-6">
+                <div class="relative w-full">
+                  <input id="rsvpNameInput" type="text" required placeholder="Nama Tamu Undangan" class="w-full px-4 py-2.5 sm:py-3 pr-28 rounded-xl border-[1.5px] border-[#661A1A] bg-white/50 focus:bg-white/80 focus:outline-none text-sm text-[#252525] placeholder-[#9c938a] font-semibold font-garamond shadow-sm transition-colors" value="nama tamu">
+                  <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-cinzel tracking-wider text-[#661A1A]/70 uppercase font-semibold">Tamu Undangan</span>
+                </div>
+
+                <div class="w-full text-left">
+                  <p class="font-garamond font-medium text-xs sm:text-sm text-[#252525] mb-2">Konfirmasi Kehadiran :</p>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button type="button" data-presence="hadir" class="rsvp-presence-btn py-2.5 px-3 rounded-xl border-[1.5px] border-[#661A1A] font-garamond font-bold text-xs sm:text-sm text-[#661A1A] flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#661A1A]/15 shadow-inner">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4 text-[#661A1A]" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="m16 9-5.5 5.5L8 12"></path>
+                      </svg>
+                      <span>Akan Hadir</span>
+                    </button>
+                    <button type="button" data-presence="tidak_hadir" class="rsvp-presence-btn py-2.5 px-3 rounded-xl border-[1.5px] border-[#661A1A] font-garamond font-bold text-xs sm:text-sm text-[#661A1A] flex items-center justify-center gap-2 transition-all cursor-pointer bg-white/40 hover:bg-white/60">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-x lucide-x-circle w-4 h-4 text-[#661A1A]" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="m15 9-6 6"></path>
+                        <path d="m9 9 6 6"></path>
+                      </svg>
+                      <span>Tidak Hadir</span>
+                    </button>
+                  </div>
+                </div>
+
+                <textarea id="rsvpMessageInput" required rows="3" placeholder="Tuliskan ucapan dan doa restu Anda..." class="w-full px-4 py-2.5 sm:py-3 rounded-xl border-[1.5px] border-[#661A1A] bg-white/50 focus:bg-white/80 focus:outline-none text-sm text-[#252525] placeholder-[#9c938a] font-garamond resize-y transition-colors"></textarea>
+
+                <button id="rsvpSubmitBtn" type="submit" class="w-full py-3 sm:py-3.5 rounded-full font-garamond font-semibold text-white text-sm sm:text-base tracking-widest uppercase shadow-md active:scale-[0.98] transition-all cursor-pointer mt-1 disabled:opacity-60" style="background:linear-gradient(281deg, #9B7943 0%, #A08559 100%)">KIRIM</button>
+
+                <p id="rsvpSuccessMsg" class="text-emerald-800 font-garamond italic text-xs text-center mt-1" hidden>✓ Terima kasih atas doa dan ucapan terbaik Anda!</p>
+              </form>
+            </div>
+
+            <div class="w-full max-w-[360px] sm:max-w-[380px] h-[1px] bg-[#661A1A]/20 mb-6"></div>
+
+            <div data-reveal="fade-up" style="transition-duration:900ms;transition-delay:150ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 w-full max-w-[360px] sm:max-w-[380px]">
+              <div id="wishesList" class="w-full flex flex-col gap-5 text-left max-h-[520px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 12: Closing ("Terima Kasih") -->
+        <section class="relative w-full pt-8 pb-20 px-3 sm:px-4 flex flex-col items-center bg-[#ddd5cf]/50">
+          <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#ddd5cfde] to-transparent pointer-events-none"></div>
+          <div class="absolute top-0">
+            <img src="./assets/MOTIF-MOTION-35-1024x253.png" alt="Motif Pemisah" loading="lazy" width="1024" height="253" decoding="async" class="w-full h-auto object-contain mx-auto" style="color:transparent">
+          </div>
+
+          <div class="h-30"></div>
+
+          <div class="birds-closing-layer" aria-hidden="true">
+            <img src="./assets/birds-flying.gif" alt="" width="480" height="384" decoding="async" class="birds-gif">
+          </div>
+
+          <div class="relative w-full px-4 max-w-[390px] sm:max-w-[420px] flex flex-col items-center">
+            <div class="absolute -top-10 -left-10 sm:-left-9 w-35 sm:w-36 pointer-events-none z-20 -scale-x-100">
+              <img src="./assets/janur-35.png" alt="Janur Kiri" width="439" height="892" decoding="async" class="w-full h-auto object-contain drop-shadow" style="color:transparent">
+            </div>
+            <div class="absolute -top-10 -right-10 sm:-right-9 w-35 sm:w-36 pointer-events-none z-20">
+              <img src="./assets/janur-35.png" alt="Janur Kanan" width="439" height="892" decoding="async" class="w-full h-auto object-contain drop-shadow" style="color:transparent">
+            </div>
+
+            <div class="relative z-10 w-full rounded-t-[260px] sm:rounded-t-[280px] rounded-b-[220px] sm:rounded-b-[240px] bg-[#ddd5cf]/80 shadow-2xl flex flex-col items-center text-center">
+              <div data-reveal="zoom-in" style="transition-duration:900ms;transition-delay:0ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform scale-[0.96] opacity-0 w-full">
+                <div class="relative w-full aspect-[683/900] sm:aspect-[683/920] rounded-t-[260px] sm:rounded-t-[280px] overflow-hidden">
+                  <img src="./assets/cover-couple.jpg" alt="Foto Penutup Dinda &amp; Tegar" decoding="async" class="object-cover object-top" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                </div>
+              </div>
+
+              <div class="relative w-full px-6 sm:px-8 pt-7 pb-16 flex flex-col items-center text-center rounded-b-[220px] sm:rounded-b-[240px]">
+                <div data-reveal="fade-up" style="transition-duration:850ms;transition-delay:100ms;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1)" class="w-full relative transition-all will-change-transform translate-y-7 opacity-0 ">
+                  <h2 class="font-pinyon text-4xl sm:text-5xl text-[#252525] mb-5 leading-tight">Terima Kasih</h2>
+                  <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[330px] mb-5 font-medium mx-auto">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restunya untuk pernikahan kami.</p>
+                  <p class="font-garamond text-[#252525] text-sm sm:text-sm leading-relaxed max-w-[330px] mb-7 font-medium mx-auto">Atas doa dan restunya,<br>kami ucapkan terima kasih.</p>
+                  <h3 class="font-playfair text-2xl sm:text-3xl font-medium tracking-wider text-[#661A1A] uppercase mb-1.5">Dinda &amp; Tegar</h3>
+                </div>
+              </div>
+
+              <div class="absolute -bottom-14 w-24 sm:w-28 pointer-events-none z-30 animate-goyang-1">
+                <img src="./assets/bunga-35-fa.png" alt="Bunga Mawar Penutup" loading="lazy" width="168" height="166" decoding="async" class="w-full h-auto object-contain drop-shadow-md" style="color:transparent">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Child 13: Footer -->
+        <footer class="w-full relative overflow-hidden bg-gradient-to-b from-[#410B09] via-[#2c0705] to-[#180403] text-white/90 pt-10 pb-14 px-6 flex flex-col items-center text-center">
+          <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent"></div>
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-14 bg-[#d4af37]/15 blur-2xl pointer-events-none rounded-full"></div>
+
+          <div class="relative z-10 group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/25 hover:bg-black/40 border border-[#d4af37]/30 hover:border-[#d4af37]/60 shadow-[0_4px_24px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300 hover:scale-[1.02]">
+            <span class="font-garamond text-xs sm:text-sm text-stone-200 tracking-wide">Built with</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#ff4d6d] fill-[#ff4d6d] animate-pulse drop-shadow-[0_0_8px_rgba(255,77,109,0.8)] group-hover:scale-125 transition-transform duration-300" aria-hidden="true">
+              <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path>
+            </svg>
+            <span class="font-garamond text-xs sm:text-sm text-stone-200 tracking-wide">by</span>
+            <span class="font-cinzel text-[11px] sm:text-xs font-semibold tracking-wider bg-gradient-to-r from-[#edd392] via-[#f7e7be] to-[#dfb86c] bg-clip-text text-transparent">Anto Digstudio</span>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-center gap-3 w-36 my-4 opacity-75">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/30 to-[#d4af37]/70"></span>
+            <span class="text-[#d4af37] text-[9px] select-none">✦</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#d4af37]/30 to-[#d4af37]/70"></span>
+          </div>
+
+          <p class="relative z-10 font-cinzel text-[11px] sm:text-xs tracking-[0.22em] text-stone-400 uppercase">© 2026 <a href="https://lynk.id/marvest.creator" target="_blank" rel="noopener noreferrer" class="font-bold bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#c59e33] bg-clip-text text-transparent hover:brightness-125 transition-all duration-300 underline underline-offset-4 decoration-[#d4af37]/50 hover:decoration-[#f3e5ab]">Anto</a>. All rights reserved.</p>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="galleryLightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4" hidden>
+    <button id="lightboxCloseBtn" type="button" class="absolute top-6 right-6 z-50 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Tutup pratinjau foto">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-6 h-6" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+    <div id="lightboxCounter" class="absolute top-7 left-6 z-50 font-cinzel text-sm text-white/80 tracking-widest">1 / 3</div>
+    <button id="lightboxPrevBtn" type="button" class="absolute left-4 z-50 p-3 rounded-full bg-black/50 hover:bg-black/80 text-white transition-colors" aria-label="Foto sebelumnya">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left w-6 h-6" aria-hidden="true">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+    </button>
+    <div class="relative w-full max-w-[500px] h-[75vh] flex items-center justify-center">
+      <img id="lightboxImage" src="./assets/bride-2.jpg" alt="Foto Galeri 1" decoding="async" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+    </div>
+    <button id="lightboxNextBtn" type="button" class="absolute right-4 z-50 p-3 rounded-full bg-black/50 hover:bg-black/80 text-white transition-colors" aria-label="Foto selanjutnya">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right w-6 h-6" aria-hidden="true">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
