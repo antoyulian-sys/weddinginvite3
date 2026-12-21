@@ -7,7 +7,7 @@
   const DEFAULT_WISHES = [
     {
       id: '3',
-      name: 'Selina',
+      name: 'anto',
       presence: 'hadir',
       message: 'samawa ontyyyy',
       date: '6 Des 2026',
@@ -21,7 +21,7 @@
     },
     {
       id: '1',
-      name: 'Azmi',
+      name: 'burhan',
       presence: 'hadir',
       message: 'Selamat ya',
       date: '8 Okt 2026',
@@ -55,16 +55,16 @@
     document.documentElement.style.overflow = '';
   }
 
-  // 2. Parse ?to= or ?u= guest name (default "Selina")
+  // 2. Parse ?to= or ?u= guest name (default "anto")
   function parseGuestName() {
     const params = new URLSearchParams(window.location.search);
     const raw = params.get('to') || params.get('u');
-    if (!raw) return 'Selina';
+    if (!raw) return 'anto';
     try {
       const decoded = decodeURIComponent(raw.replace(/\+/g, ' ')).trim();
-      return decoded || 'Selina';
+      return decoded || 'anto';
     } catch (_) {
-      return raw.replace(/\+/g, ' ').trim() || 'Selina';
+      return raw.replace(/\+/g, ' ').trim() || 'anto';
     }
   }
 
